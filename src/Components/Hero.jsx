@@ -1,50 +1,189 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { GraduationCap, Users, Award, BookOpen, ChevronLeft, ChevronRight, Calendar, Phone, Mail, MapPin, VaultIcon } from 'lucide-react';
 import { SiEducative } from 'react-icons/si';
+import { motion, AnimatePresence } from 'framer-motion';
 
 // Hero Component
+// function Hero() {
+//   return (
+//     <section
+//       className="relative h-screen flex items-center justify-center bg-cover bg-center"
+//       style={{ backgroundImage: "url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600')" }}
+//     >
+//       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70"></div>
+
+//       <div className="relative z-10 text-center text-white px-6">
+//         <motion.h1
+//           initial={{ opacity: 0, y: -40 }}
+//           animate={{ opacity: 1, y: 0 }}
+//           transition={{ duration: 0.8 }}
+//           className="text-5xl md:text-7xl font-bold mb-4"
+//         >
+//           Welcome to Sanskriti Public School
+//         </motion.h1>
+
+//         <motion.p
+//           initial={{ opacity: 0 }}
+//           animate={{ opacity: 1 }}
+//           transition={{ delay: 0.3, duration: 0.8 }}
+//           className="mt-6 text-xl md:text-2xl max-w-3xl mx-auto text-gray-200"
+//         >
+//           Empowering young minds with knowledge, discipline and values.
+//         </motion.p>
+
+//         <motion.div
+//           initial={{ opacity: 0, y: 20 }}
+//           animate={{ opacity: 1, y: 0 }}
+//           transition={{ delay: 0.6, duration: 0.8 }}
+//           className="mt-10 flex justify-center gap-6"
+//         >
+//           <button className="bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-xl">
+//             Admission Open
+//           </button>
+
+//           <button className="border-2 border-white px-8 py-4 rounded-lg hover:bg-white hover:text-black transition-all transform hover:scale-105 backdrop-blur-sm">
+//             Explore Campus
+//           </button>
+//         </motion.div>
+//       </div>
+//     </section>
+//   );
+// }
 function Hero() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const slides = [
+    {
+      image: "https://lh4.googleusercontent.com/proxy/aK7zoLFtOnDakgMw-1aBiegYP9caBQjFgC7BiDTNJyAPXeNdpzjjv2T5iQ-9vA8gRsGY4COLzpDn1hmu0QYhfA",
+      title: "Welcome to Sanskriti Public School",
+      subtitle: "Empowering young minds with knowledge, discipline and values."
+    },
+    {
+      image: "https://lh3.googleusercontent.com/proxy/RG9Nxlgt22eyzqfdKAZQ9GO85c5QulinBIiwUSs-Nx7bI5rlfyBCGQNwkFlvtkPBWm-m_peVJamFl9_288A",
+      title: "Excellence in Education",
+      subtitle: "Building tomorrow's leaders through innovative learning and holistic development."
+    },
+    {
+      image: "https://storage.pehlapanna.com/sansksriti_model_school_khandra_b08a6ff370.webp",
+      title: "Nurturing Future Leaders",
+      subtitle: "Where tradition meets innovation in creating well-rounded individuals."
+    },
+    {
+      image: "https://lh5.googleusercontent.com/proxy/ioH_FiXrLPwVmqY_HxHD_UfYwmx9Tx4TA8wo9S6yRDBvO7SGciTyTesnEd5CM1kRp2K2VS6TBun2O0Q_1ywMIQ",
+      title: "A Community of Excellence",
+      subtitle: "Join us in shaping bright futures through quality education and strong values."
+    }
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
   return (
-    <section
-      className="relative h-screen flex items-center justify-center bg-cover bg-center"
-      style={{ backgroundImage: "url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600')" }}
-    >
+    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      {/* Background Slideshow */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentSlide}
+          initial={{ opacity: 0, scale: 1.1 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.9 }}
+          transition={{ duration: 1 }}
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url('${slides[currentSlide].image}')` }}
+        />
+      </AnimatePresence>
+
+      {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70"></div>
 
-      <div className="relative z-10 text-center text-white px-6">
-        <motion.h1
-          initial={{ opacity: 0, y: -40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-5xl md:text-7xl font-bold mb-4"
-        >
-          Welcome to Sanskriti Public School
-        </motion.h1>
+      {/* Content */}
+      <div className="relative z-10 text-center text-white px-6 max-w-5xl mx-auto">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSlide}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -30 }}
+            transition={{ duration: 0.6 }}
+          >
+            <motion.h1
+              className="text-5xl md:text-7xl font-bold mb-4"
+            >
+              {slides[currentSlide].title}
+            </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          className="mt-6 text-xl md:text-2xl max-w-3xl mx-auto text-gray-200"
-        >
-          Empowering young minds with knowledge, discipline and values.
-        </motion.p>
+            <motion.p
+              className="mt-6 text-xl md:text-2xl max-w-3xl mx-auto text-gray-200"
+            >
+              {slides[currentSlide].subtitle}
+            </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          className="mt-10 flex justify-center gap-6"
-        >
-          <button className="bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-xl">
-            Admission Open
-          </button>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.8 }}
+              className="mt-10 flex justify-center gap-6 flex-wrap"
+            >
+              {/* <button className="bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-xl">
+                Admission Open
+              </button> */}
 
-          <button className="border-2 border-white px-8 py-4 rounded-lg hover:bg-white hover:text-black transition-all transform hover:scale-105 backdrop-blur-sm">
-            Explore Campus
-          </button>
-        </motion.div>
+              {/* <button className="border-2 border-white px-8 py-4 rounded-lg hover:bg-white hover:text-black transition-all transform hover:scale-105 backdrop-blur-sm">
+                Explore Campus
+              </button> */}
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Navigation Arrows */}
+      <button
+        onClick={prevSlide}
+        className="absolute left-6 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-md p-4 rounded-full transition-all transform hover:scale-110 group"
+        aria-label="Previous slide"
+      >
+        <ChevronLeft className="w-6 h-6 text-white" />
+      </button>
+
+      <button
+        onClick={nextSlide}
+        className="absolute right-6 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 backdrop-blur-md p-4 rounded-full transition-all transform hover:scale-110 group"
+        aria-label="Next slide"
+      >
+        <ChevronRight className="w-6 h-6 text-white" />
+      </button>
+
+      {/* Slide Indicators */}
+      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 flex gap-3">
+        {slides.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrentSlide(index)}
+            className={`transition-all ${
+              currentSlide === index 
+                ? 'bg-yellow-400 w-12 h-3' 
+                : 'bg-white/50 hover:bg-white/70 w-3 h-3'
+            } rounded-full`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
+      </div>
+
+      {/* Slide Counter */}
+      <div className="absolute bottom-12 right-12 z-20 bg-black/30 backdrop-blur-md px-4 py-2 rounded-full text-white font-semibold">
+        {currentSlide + 1} / {slides.length}
       </div>
     </section>
   );
@@ -138,7 +277,7 @@ function About() {
               </p>
 
 
-              <div className="grid grid-cols-2 gap-6 mt-8">
+              {/* <div className="grid grid-cols-2 gap-6 mt-8">
                 <div className="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow">
                   <h3 className="text-4xl font-bold text-blue-600 mb-2">2500+</h3>
                   <p className="text-gray-600">Students</p>
@@ -147,7 +286,7 @@ function About() {
                   <h3 className="text-4xl font-bold text-purple-600 mb-2">150+</h3>
                   <p className="text-gray-600">Teachers</p>
                 </div>
-              </div>
+              </div> */}
             </motion.div>
           </div>
         </motion.div>
@@ -346,22 +485,21 @@ function LeadershipViews() {
 function LatestCirculars() {
   const circulars = [
     {
-      date: "Dec 28, 2025",
       title: "New Openings",
       description: "Admission Open for 2025-26"
     },
     {
-      date: "Dec 28, 2025",
+
       title: "New Openings",
       description: "Admission Open for 2025-26"
     },
     {
-      date: "Dec 28, 2025",
+
       title: "New Openings",
       description: "Admission Open for 2025-26"
     },
     {
-      date: "Dec 28, 2025",
+      
       title: "New Openings",
       description: "Admission Open for 2025-26"
     },
@@ -412,9 +550,9 @@ function LatestCirculars() {
           transition={{ delay: 0.4 }}
           className="text-center mt-12"
         >
-          <button className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-8 py-4 rounded-lg font-semibold hover:from-yellow-500 hover:to-orange-600 transition-all transform hover:scale-105 shadow-xl">
+          {/* <button className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-8 py-4 rounded-lg font-semibold hover:from-yellow-500 hover:to-orange-600 transition-all transform hover:scale-105 shadow-xl">
             View All Circulars
-          </button>
+          </button> */}
         </motion.div>
       </div>
     </section>
@@ -517,75 +655,9 @@ function Memories() {
 }
 
 // Footer Component
-function Footer() {
-  return (
-    <footer className="bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 text-white py-16 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
-          <div>
-            <h3 className="text-2xl font-bold mb-6 bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
-              Sanskriti Public School
-            </h3>
-            <p className="text-gray-300 leading-relaxed">
-              Empowering students to become confident, compassionate, and competent global citizens.
-            </p>
-          </div>
 
-          <div>
-            <h4 className="text-xl font-bold mb-6">Quick Links</h4>
-            <ul className="space-y-3">
-              <li><a href="#" className="text-gray-300 hover:text-yellow-400 transition">About Us</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-yellow-400 transition">Admissions</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-yellow-400 transition">Academics</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-yellow-400 transition">Gallery</a></li>
-            </ul>
-          </div>
 
-          <div>
-            <h4 className="text-xl font-bold mb-6">Contact Info</h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-1" />
-                <span className="text-gray-300">123 Education Street, Mumbai, Maharashtra 400001</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-yellow-400" />
-                <span className="text-gray-300">+91 22 1234 5678</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-yellow-400" />
-                <span className="text-gray-300">info@sanskriti.edu</span>
-              </li>
-            </ul>
-          </div>
 
-          <div>
-            <h4 className="text-xl font-bold mb-6">Follow Us</h4>
-            <div className="flex gap-4">
-              <a href="#" className="w-12 h-12 bg-white/10 hover:bg-yellow-400 rounded-full flex items-center justify-center transition-all transform hover:scale-110">
-                <span className="text-xl">f</span>
-              </a>
-              <a href="#" className="w-12 h-12 bg-white/10 hover:bg-yellow-400 rounded-full flex items-center justify-center transition-all transform hover:scale-110">
-                <span className="text-xl">t</span>
-              </a>
-              <a href="#" className="w-12 h-12 bg-white/10 hover:bg-yellow-400 rounded-full flex items-center justify-center transition-all transform hover:scale-110">
-                <span className="text-xl">in</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-white/20 pt-8 text-center">
-          <p className="text-gray-400">
-            © 2025 Sanskriti Public School. All rights reserved.
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-// Main App Component
 export default function App() {
   return (
     <div className="overflow-x-hidden">
@@ -595,7 +667,6 @@ export default function App() {
       <LeadershipViews />
       <LatestCirculars />
       <Memories />
-      <Footer />
     </div>
   );
 }

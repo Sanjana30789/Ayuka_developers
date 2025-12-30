@@ -253,7 +253,7 @@ export default function FacilitiesPage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 px-6 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
+      {/* <section className="py-20 px-6 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
         <div className="max-w-4xl mx-auto text-center text-white">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -295,7 +295,7 @@ export default function FacilitiesPage() {
             </motion.button>
           </motion.div>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }

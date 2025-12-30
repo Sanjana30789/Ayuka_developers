@@ -44,19 +44,14 @@ export default function Navbar() {
         {/* Desktop Menu */}
         <div className="hidden md:flex gap-8 font-semibold text-gray-700">
           <Link to="/" className="hover:text-blue-600 transition">Home</Link>
-          <Link to="/about" className="hover:text-blue-600 transition">About</Link>
+          {/* <Link to="/about" className="hover:text-blue-600 transition">About</Link> */}
           <Link to="/facilities" className="hover:text-blue-600 transition">Facilities</Link>
           <Link to="/gallery" className="hover:text-blue-600 transition">Gallery</Link>
+          <Link to="/man" className="hover:text-blue-600 transition">Mandatory Public Disclosure</Link>
           <Link to="/contact" className="hover:text-blue-600 transition">Contact</Link>
         </div>
 
-        {/* Desktop Button */}
-        <Link
-          to="/admission"
-          className="hidden md:block bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-6 py-2.5 rounded-full font-semibold shadow-lg"
-        >
-          Admission
-        </Link>
+        
 
         {/* Mobile Menu Button */}
         <button
